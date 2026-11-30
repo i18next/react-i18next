@@ -8,13 +8,14 @@ import { locizePlugin } from 'locize';
 // OPTIONAL IF YOU LIKE TO SEE ALL (LOGIN TO TRANSLATION MANAGEMENT EDITOR)
 // 1) signup at https://locize.com/register and login
 // 2) create a new project
-// 3) copy/paste your projectId, apiKey below
+// 3) copy/paste your projectId below, and put your apiKey into .env.development.local
+//    (gitignored) as VITE_LOCIZE_APIKEY=...
 // 4) add de as additional language
 // 5a) import en from: http://api.locize.app/ce0cf818-32e5-44a5-b7f0-4ea9e840d962/latest/en/translation
 // 5b) import de from: http://api.locize.app/ce0cf818-32e5-44a5-b7f0-4ea9e840d962/latest/de/translation
 const locizeOptions = {
   projectId: 'ce0cf818-32e5-44a5-b7f0-4ea9e840d962',
-  apiKey: '5c2bbc21-027d-4f41-995a-e8beb451cdef', // YOU should not expose your apps API key to production!!!
+  apiKey: import.meta.env.DEV ? import.meta.env.VITE_LOCIZE_APIKEY : undefined, // development only, never expose your API key in production
   referenceLng: 'en',
   cdnType: 'pro', // this demo project uses the pro CDN (api.locize.app); default since i18next-locize-backend v9 is 'standard'
 };
@@ -42,7 +43,7 @@ i18n
   .init({
     fallbackLng: 'en',
     debug: true,
-    saveMissing: true,
+    saveMissing: import.meta.env.DEV, // the API key is only set in development
     // keySeparator: false,
 
     interpolation: {

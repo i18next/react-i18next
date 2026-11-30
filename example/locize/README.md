@@ -27,7 +27,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
 
 You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
 
-Set projectId and apiKey in `/src/i18n.js`.
+Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
 
 ## start
 
