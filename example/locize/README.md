@@ -25,7 +25,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
 
 - [locize-lastused](https://github.com/locize/locize-lastused)
 
-You will find your project information like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
+You will find your project information, like the projectId and apiKey, in your locize project settings (sign up and add a new project for testing).
 
 Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
 
