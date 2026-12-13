@@ -16,24 +16,26 @@ npm install react-i18next i18next
 ## Example
 
 ```jsx
-import i18next from 'i18next'
-import { initReactI18next, useTranslation } from 'react-i18next'
+import i18next from 'i18next';
+import { initReactI18next, useTranslation } from 'react-i18next';
 
 i18next.use(initReactI18next).init({
   lng: 'en',
+  // React escapes what it renders
+  interpolation: { escapeValue: false },
   resources: {
     en: {
       translation: {
         loaves_one: 'One rye loaf for tomorrow',
-        loaves_other: '{{count}} rye loaves for tomorrow'
-      }
-    }
-  }
-})
+        loaves_other: '{{count}} rye loaves for tomorrow',
+      },
+    },
+  },
+});
 
 export function Order({ count }) {
-  const { t } = useTranslation()
-  return <p>{t('loaves', { count })}</p>
+  const { t } = useTranslation();
+  return <p>{t('loaves', { count })}</p>;
 }
 ```
 
