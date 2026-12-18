@@ -95,6 +95,16 @@ describe('useTranslation', () => {
       // @ts-expect-error
       assertType<string>(t('abc'));
     });
+
+    // #1955
+    it("overrides the prefix per call, '' for none", () => {
+      const { t } = useTranslation('alternate', { keyPrefix: 'foobar.deep' });
+
+      expectTypeOf(t(($) => $.baz, { keyPrefix: '' })).toEqualTypeOf<'baz'>();
+      expectTypeOf(t(($) => $.barfoo, { keyPrefix: 'foobar' })).toEqualTypeOf<'barfoo'>();
+      // @ts-expect-error `deeper` is missing under `foobar`
+      assertType(t(($) => $.deeper.deeeeeper, { keyPrefix: 'foobar' }));
+    });
   });
 
   describe('with selector function as `keyPrefix`', () => {
