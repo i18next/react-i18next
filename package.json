@@ -128,7 +128,7 @@
     "eslint-plugin-testing-library": "^7.16.2",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "i18next": "^27.0.1",
+    "i18next": "^27.2.15",
     "lint-staged": "^17.6.0",
     "mkdirp": "^3.0.1",
     "neostandard": "^0.14.1",
