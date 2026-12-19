@@ -1,4 +1,4 @@
-## Unreleased
+## 18.0.4
 
 - fix(IcuTrans): a single child declaration in `props.children` (`{ type: 'ul', props: { children: { type: 'li' } } }`), which the types allow, works like a one-element array: the nested tag no longer renders the outer component again (it rendered `<ul><ul>a</ul></ul>`, now `<ul><li>a</li></ul>`), and an empty tag no longer throws while React renders, outside `IcuTrans`'s fallback. A React element or another object without a `type` in `props.children` renders as before ([#1956](https://github.com/i18next/react-i18next/issues/1956))
 
