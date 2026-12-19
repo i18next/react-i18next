@@ -5,6 +5,28 @@ import { tokenize } from './tokenizer.js';
 import { decodeHtmlEntities } from './htmlEntityDecoder.js';
 
 /**
+ * The child declarations of a declaration: `props.children` as an array, a single declaration
+ * (`{ type, props }`, as the types allow) wrapped in one. Anything else (a string, a React
+ * element, an object without a `type` such as a portal or a Set) is no declaration and returns
+ * undefined.
+ *
+ * @param {Object} declaration
+ * @returns {Array<Object>|undefined}
+ */
+const getChildDeclarations = (declaration) => {
+  const children = declaration?.props?.children;
+  if (Array.isArray(children)) return children;
+  if (
+    children &&
+    typeof children === 'object' &&
+    children.type !== undefined &&
+    !React.isValidElement(children)
+  )
+    return [children];
+  return undefined;
+};
+
+/**
  * Render a React element tree from a declaration node and its children
  *
  * @param {Object} declaration - The component declaration (type + props)
@@ -17,7 +39,7 @@ const renderDeclarationNode = (declaration, children, childDeclarations) => {
 
   // If props contain a children declaration AND we have childDeclarations to work with,
   // we need to recursively render the content with those child declarations
-  if (props.children && Array.isArray(props.children) && childDeclarations) {
+  if (getChildDeclarations(declaration) && childDeclarations) {
     // The children array contains the parsed content from inside this tag
     // We need to rebuild the translation string and re-parse it with child declarations
     // For now, we'll use the children directly as they're already parsed
@@ -97,11 +119,9 @@ export const renderTranslation = (translation, declarations = []) => {
     const parentFrame = stack[stack.length - 1];
 
     // If the parent declaration has children declarations, use those
-    if (
-      parentFrame.declaration.props?.children &&
-      Array.isArray(parentFrame.declaration.props.children)
-    ) {
-      return parentFrame.declaration.props.children;
+    const childDeclarations = getChildDeclarations(parentFrame.declaration);
+    if (childDeclarations) {
+      return childDeclarations;
     }
 
     // Otherwise, use the parent's declarations array
