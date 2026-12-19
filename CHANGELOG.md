@@ -1,3 +1,7 @@
+## Unreleased
+
+- fix(IcuTrans): a single child declaration in `props.children` (`{ type: 'ul', props: { children: { type: 'li' } } }`), which the types allow, works like a one-element array: the nested tag no longer renders the outer component again (it rendered `<ul><ul>a</ul></ul>`, now `<ul><li>a</li></ul>`), and an empty tag no longer throws while React renders, outside `IcuTrans`'s fallback. A React element or another object without a `type` in `props.children` renders as before ([#1956](https://github.com/i18next/react-i18next/issues/1956))
+
 ## 18.0.3
 
 - fix: `Trans` with children and `values` (or `count`) no longer fills a placeholder that came in with a value. The text `t()` returned was interpolated a second time after parsing, with all variables, so `values={{ name: '{{otherVar}}', otherVar: 'x' }}` rendered `x` instead of `{{otherVar}}`, and a value containing its own placeholder was filled twice. `interpolation.skipOnVariables` now holds as in `t()`. Text that `t()` did not interpolate (cimode, a `t` that returns the key, a format plugin, `skipInterpolation`) is still filled after parsing ([#1950](https://github.com/i18next/react-i18next/issues/1950))
