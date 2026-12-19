@@ -1466,12 +1466,18 @@
     return tokens;
   };
 
+  const getChildDeclarations = declaration => {
+    const children = declaration?.props?.children;
+    if (Array.isArray(children)) return children;
+    if (children && typeof children === 'object' && children.type !== undefined && !React.isValidElement(children)) return [children];
+    return undefined;
+  };
   const renderDeclarationNode = (declaration, children, childDeclarations) => {
     const {
       type,
       props = {}
     } = declaration;
-    if (props.children && Array.isArray(props.children) && childDeclarations) {
+    if (getChildDeclarations(declaration) && childDeclarations) {
       const {
         children: _childrenToRemove,
         ...propsWithoutChildren
@@ -1499,8 +1505,9 @@
         return declarations;
       }
       const parentFrame = stack[stack.length - 1];
-      if (parentFrame.declaration.props?.children && Array.isArray(parentFrame.declaration.props.children)) {
-        return parentFrame.declaration.props.children;
+      const childDeclarations = getChildDeclarations(parentFrame.declaration);
+      if (childDeclarations) {
+        return childDeclarations;
       }
       return parentFrame.declarations;
     };
