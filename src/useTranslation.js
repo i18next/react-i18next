@@ -16,7 +16,6 @@ import {
   hasLoadedNamespace,
   isString,
   isObject,
-  inDevelopment,
 } from './utils.js';
 
 const notReadyT = (k, optsOrDefaultValue) => {
@@ -260,16 +259,9 @@ export const useTranslation = (ns, props = {}) => {
     return arr;
   }, [t, finalI18n, ready, finalI18n.resolvedLanguage, finalI18n.language, finalI18n.languages]);
 
-  if (i18n && useSuspense && !ready) {
-    if (inDevelopment()) {
-      warnOnce(
-        i18n,
-        'SUSPENDED_WHILE_LOADING',
-        'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options. https://react.i18next.com/latest/usetranslation-hook',
-      );
-    }
-    throw pendingTranslationLoad;
-  }
+  // suspends into the nearest <Suspense> boundary; nothing is logged, since the hook cannot see
+  // whether there is one (#1957)
+  if (i18n && useSuspense && !ready) throw pendingTranslationLoad;
 
   return ret;
 };
