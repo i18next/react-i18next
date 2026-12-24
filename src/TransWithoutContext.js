@@ -422,7 +422,8 @@ const fixComponentProps = (component, index, translation) => {
   if (
     !comp.props ||
     !comp.props.children ||
-    (translation.indexOf(`${index}/>`) < 0 && translation.indexOf(`${index} />`) < 0)
+    // with the `<`, else `<10/>` counts as `<0/>` and `<IconLink/>` as `<Link/>`
+    (translation.indexOf(`<${index}/>`) < 0 && translation.indexOf(`<${index} />`) < 0)
   ) {
     return comp;
   }

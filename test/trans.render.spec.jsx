@@ -2049,6 +2049,26 @@ describe('trans decodes entities whatever escapeValue is', () => {
   });
 });
 
+describe('trans with a self-closing tag whose name ends with the name of another component', () => {
+  it('should render the translated content of the other component (names)', () => {
+    const { container } = render(
+      <Trans
+        defaults="Read <Link>the docs</Link> <IconLink/>"
+        components={{ Link: <a href="/docs">placeholder</a>, IconLink: <span>icon</span> }}
+      />,
+    );
+    expect(container.innerHTML).toEqual(
+      '<div>Read <a href="/docs">the docs</a> <span>icon</span></div>',
+    );
+  });
+
+  it('should render the translated content of the other component (indexes)', () => {
+    const components = Array.from({ length: 11 }, (_, i) => <b key={i}>placeholder {i}</b>);
+    const { container } = render(<Trans defaults="<0>first</0> <10 />" components={components} />);
+    expect(container.innerHTML).toEqual('<div><b>first</b> <b>placeholder 10</b></div>');
+  });
+});
+
 describe('trans keeps a component given for a self-closing tag mounted', () => {
   afterEach(() => {
     cleanup();
