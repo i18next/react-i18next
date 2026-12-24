@@ -1,5 +1,6 @@
 ## Unreleased
 
+- fix(Trans): a self-closing tag no longer counts for a component whose name it ends with. With `<IconLink/>` or `<10/>` in the translation, `<Link>the docs</Link>` or `<0>first</0>` rendered the component's own children instead of the translated text (since 13.5.0). Thanks @Md-Nrahman ([#1959](https://github.com/i18next/react-i18next/pull/1959))
 - fix(warnings): `useTranslation` no longer logs `SUSPENDED_WHILE_LOADING` when it suspends. The hook cannot see whether a `<Suspense>` boundary is above it, so the warning (development and `debug: true` only, since 17.0.10) also told apps that had one to add one. The `ErrorCode` type no longer lists it ([#1957](https://github.com/i18next/react-i18next/issues/1957))
 
 ## 18.0.4
