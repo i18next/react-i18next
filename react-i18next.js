@@ -738,7 +738,7 @@
     const comp = React.cloneElement(component, {
       key: componentKey
     });
-    if (!comp.props || !comp.props.children || translation.indexOf(`${index}/>`) < 0 && translation.indexOf(`${index} />`) < 0) {
+    if (!comp.props || !comp.props.children || translation.indexOf(`<${index}/>`) < 0 && translation.indexOf(`<${index} />`) < 0) {
       return comp;
     }
     return React.createElement(Componentized, {
@@ -1135,12 +1135,7 @@
       arr.ready = ready;
       return arr;
     }, [t, finalI18n, ready, finalI18n.resolvedLanguage, finalI18n.language, finalI18n.languages]);
-    if (i18n && useSuspense && !ready) {
-      if (inDevelopment()) {
-        warnOnce(i18n, 'SUSPENDED_WHILE_LOADING', 'useTranslation: suspended while translations are loading (useSuspense is true by default). Add a <Suspense> boundary above this component, or set react.useSuspense: false in the i18next init options. https://react.i18next.com/latest/usetranslation-hook');
-      }
-      throw pendingTranslationLoad;
-    }
+    if (i18n && useSuspense && !ready) throw pendingTranslationLoad;
     return ret;
   };
 
