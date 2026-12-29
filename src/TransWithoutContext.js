@@ -664,7 +664,7 @@ export function Trans({
 
   // allows user to pass `null` to `parent`
   // and override `defaultTransParent` if is present
-  const useAsParent = parent ?? reactI18nextOptions.defaultTransParent;
+  const useAsParent = parent !== undefined ? parent : reactI18nextOptions.defaultTransParent;
 
   return useAsParent ? createElement(useAsParent, additionalProps, content) : content;
 }
