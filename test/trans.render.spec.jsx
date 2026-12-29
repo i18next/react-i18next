@@ -2097,3 +2097,19 @@ describe('trans keeps a component given for a self-closing tag mounted', () => {
     expect(mounts).toBe(1);
   });
 });
+
+describe('trans with parent={null} overriding defaultTransParent', () => {
+  afterEach(() => {
+    cleanup();
+  });
+
+  it('should render without the default parent when parent is null', () => {
+    const { container } = render(<Trans i18nKey="key1" parent={null} />);
+    expect(container.innerHTML).toBe('test');
+  });
+
+  it('should render with the default parent when parent is omitted', () => {
+    const { container } = render(<Trans i18nKey="key1" />);
+    expect(container.innerHTML).toBe('<div>test</div>');
+  });
+});
