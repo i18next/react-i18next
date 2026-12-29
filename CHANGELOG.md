@@ -1,3 +1,7 @@
+## Unreleased
+
+- fix(Trans): `parent={null}` renders without a wrapper again when `react.defaultTransParent` is set, as its type says. Since 15.0.0 it rendered the default parent. Apps that pass `null` today lose that wrapper; leave `parent` out to keep it. Thanks @ump45nose ([#1960](https://github.com/i18next/react-i18next/issues/1960))
+
 ## 18.0.5
 
 - fix(Trans): a self-closing tag no longer counts for a component whose name it ends with. With `<IconLink/>` or `<10/>` in the translation, `<Link>the docs</Link>` or `<0>first</0>` rendered the component's own children instead of the translated text (since 13.5.0). Thanks @Md-Nrahman ([#1959](https://github.com/i18next/react-i18next/pull/1959))
