@@ -894,7 +894,7 @@
       indexedChildren = undefined;
     }
     const content = renderNodes(indexedChildren, componentsMap, translation, i18n, reactI18nextOptions, combinedTOpts, tInterpolated);
-    const useAsParent = parent ?? reactI18nextOptions.defaultTransParent;
+    const useAsParent = parent !== undefined ? parent : reactI18nextOptions.defaultTransParent;
     return useAsParent ? React.createElement(useAsParent, additionalProps, content) : content;
   }
 
