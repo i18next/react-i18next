@@ -1,4 +1,4 @@
-## Unreleased
+## 18.0.6
 
 - fix(Trans): `parent={null}` renders without a wrapper again when `react.defaultTransParent` is set, as its type says. Since 15.0.0 it rendered the default parent. Apps that pass `null` today lose that wrapper; leave `parent` out to keep it. Thanks @ump45nose ([#1960](https://github.com/i18next/react-i18next/issues/1960))
 
